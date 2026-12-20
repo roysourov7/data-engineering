@@ -40,3 +40,12 @@ def taka(amount):
 def is_cancelled(status):
     """অর্ডারটা বাতিল কি না — True বা False ফেরত দেয়।"""
     return status.strip().lower() == "cancelled"
+
+
+
+if __name__ == "__main__":
+    print(clean_amount(" ৳ 1,240.50 "))    # 1240.5
+    print(taka(1240.5))                     # ৳1240.50
+
+
+

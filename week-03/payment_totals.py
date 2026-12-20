@@ -1,4 +1,5 @@
 import os
+import my_tools
 
 PATH = os.path.join("data", "raw_sales.txt")
 
@@ -28,7 +29,7 @@ def summarise(lines):
     for raw in lines:
         parts   = raw.split(";")
         #amount  = float(parts[5].strip().replace("৳", "").replace(",", ""))
-        amount = clean_amount(parts[5])
+        amount = my_tools.clean_amount(parts[5])
         payment = parts[6].strip().lower()
         status  = parts[7].strip().lower()
 
@@ -58,54 +59,8 @@ def summarise(lines):
 
 
 
-
-
-def read_lines(path):
-    """ফাইলটা পড়ে প্রতিটা লাইনকে list-এর একটা ঘরে বসিয়ে ফেরত দেয়।"""
-    with open(path, encoding="utf-8") as fh:
-        return fh.read().strip().split("\n")
-
-def clean_id(text):
-    """ঘরের আগে-পরের ফাঁকা জায়গা মুছে, সব বড় হাতের করে ফেরত দেয়।
-
-    "  ord100045 "  →  "ORD100045"
-    """
-    return text.strip().upper()
-
-
-def clean_name(text):
-    """নামের বাড়তি স্পেস সরিয়ে, প্রতি শব্দের প্রথম অক্ষর বড় করে দেয়।
-
-    "  RAHIM  uddin "  →  "Rahim Uddin"
-    "mim   begum"      →  "Mim Begum"
-    """
-    return " ".join(text.strip().title().split())
-
-
-def clean_amount(text):
-    """৳ আর কমা সরিয়ে টাকার অঙ্কটা সংখ্যায় ফেরত দেয়।
-
-    " ৳ 1,240.50 "  →  1240.5
-    """
-    text = text.replace("৳", "").replace(",", "").strip()
-    return float(text)
-
-
-def taka(amount):
-    """সংখ্যাটাকে টাকার চেহারায় সাজিয়ে দেয়।
-
-    1240.5  →  "৳1240.50"
-    """
-    return f"৳{amount:.2f}"
-
-
-def is_cancelled(status):
-    """অর্ডারটা বাতিল কি না — True বা False ফেরত দেয়।"""
-    return status.strip().lower() == "cancelled"
-
-
 def main():
-    lines = read_lines(PATH)
+    lines = my_tools.read_lines(PATH)
     bkash_total, bkash_count, nagad_total, nagad_count, card_total, card_count, rocket_total, rocket_count, cod_total, cod_count, total = summarise(lines) 
     print(f"ফাইলে লাইন আছে: {len(lines)}টা")
     print()
